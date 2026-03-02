@@ -1,0 +1,473 @@
+{% extends 'base.html' %}
+{% load static core_tags %}
+
+{% block title %}Find Your Perfect Rental in Kathmandu Valley - {{ SITE_NAME }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-canvas-wrap {
+        background: radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.35), transparent 35%),
+                    radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.25), transparent 32%),
+                    linear-gradient(135deg, #030712 0%, #111827 40%, #0f172a 100%);
+    }
+    .hero-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    .hero-overlay {
+        background: linear-gradient(180deg, rgba(2, 6, 23, 0.45) 0%, rgba(2, 6, 23, 0.75) 100%);
+    }
+    .hero-text {
+        text-shadow: 0 8px 32px rgba(2, 6, 23, 0.8);
+    }
+    .hero-subtitle {
+        text-shadow: 0 6px 20px rgba(2, 6, 23, 0.75);
+    }
+    .search-input:focus {
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative min-h-[600px] flex items-center overflow-hidden">
+    <!-- Canvas Background -->
+    <div class="absolute inset-0 z-0 hero-canvas-wrap">
+        <canvas id="home-hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+        <div class="text-center text-white mb-12 hero-text">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                Find Your Perfect<br>
+                <span class="text-green-400">Rental Home</span> in Butwal
+            </h1>
+            <p class="text-xl md:text-2xl text-white max-w-2xl mx-auto font-bold hero-subtitle">
+                Discover the best rooms, apartments, and houses for rent in Butwal
+            </p>
+        </div>
+        
+        <!-- Search Box -->
+        <div class="max-w-4xl mx-auto">
+            <form action="{% url 'properties:list' %}" method="get" class="bg-white/60 rounded-2xl shadow-2xl p-6 md:p-8 backdrop-blur-sm">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <!-- District -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">District</label>
+                        <select name="district" 
+                                class="w-full px-4 py-3 border border-gray-200 rounded-lg search-input focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <option value="">All Districts</option>
+                            {% for value, label in districts %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <!-- Property Type -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Property Type</label>
+                        <select name="property_type" 
+                                class="w-full px-4 py-3 border border-gray-200 rounded-lg search-input focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <option value="">All Types</option>
+                            <option value="ROOM">Single Room</option>
+                            <option value="FLAT">Apartment/Flat</option>
+                            <option value="HOUSE">House</option>
+                            <option value="SHUTTER">Shutter/Shop</option>
+                            <option value="OFFICE">Office Space</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Max Price</label>
+                        <select name="max_price" 
+                                class="w-full px-4 py-3 border border-gray-200 rounded-lg search-input focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <option value="">Any Price</option>
+                            <option value="5000">Under रु 5,000</option>
+                            <option value="10000">Under रु 10,000</option>
+                            <option value="15000">Under रु 15,000</option>
+                            <option value="25000">Under रु 25,000</option>
+                            <option value="50000">Under रु 50,000</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Search Button -->
+                    <div class="flex items-end">
+                        <button type="submit" 
+                                class="w-full py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-200 transition flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            Search
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="flex flex-wrap items-center justify-center gap-6 pt-4 border-t border-gray-100 text-sm text-gray-600">
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-1 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <strong class="mr-1">{{ total_properties }}</strong> Properties Available
+                    </span>
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-1 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Covering Butwal
+                    </span>
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-1 text-secondary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Verified Listings
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Properties -->
+<section class="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in">
+            <div class="inline-block mb-4">
+                <span class="px-4 py-2 bg-gradient-to-r from-primary-100 to-secondary-100 text-primary-700 rounded-full text-sm font-semibold">
+                    Latest Listings
+                </span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 via-primary-700 to-gray-900 bg-clip-text text-transparent mb-4">
+                Featured Properties
+            </h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                Explore the newest rental properties in Butwal. Fresh listings added daily with verified details.
+            </p>
+        </div>
+        
+        {% if featured_properties %}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                {% for property in featured_properties %}
+                    <div class="stagger-item">
+                        {% include 'includes/property_card.html' %}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="text-center">
+                <a href="{% url 'properties:list' %}" 
+                   class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-xl font-semibold hover:shadow-xl hover:shadow-primary-500/50 transform hover:-translate-y-1 transition-all duration-300">
+                    View All Properties
+                    <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+        {% else %}
+            <div class="text-center py-20 bg-white rounded-3xl shadow-lg border border-gray-100">
+                <div class="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">No Properties Available</h3>
+                <p class="text-gray-500">Check back soon for new listings!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in">
+            <div class="inline-block mb-4">
+                <span class="px-4 py-2 bg-gradient-to-r from-secondary-100 to-primary-100 text-secondary-700 rounded-full text-sm font-semibold">
+                    Our Services
+                </span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 via-secondary-700 to-gray-900 bg-clip-text text-transparent mb-4">
+                How We Help You
+            </h2>
+            <p class="text-gray-600 text-lg">Making your rental journey smooth and hassle-free</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Find Room Service -->
+            <div class="group bg-gradient-to-br from-white to-secondary-50 rounded-3xl shadow-xl overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-secondary-500/20 transition-all duration-300 border border-secondary-100">
+                <div class="flex flex-col md:flex-row">
+                    <div class="w-full md:w-2/5 h-64 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Find Room" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="w-14 h-14 bg-gradient-to-br from-secondary-500 to-secondary-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-secondary-500/50">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Find Room Service</h3>
+                        <p class="text-gray-600 mb-6 flex-grow">
+                            Can't find what you're looking for? Tell us your requirements and let our dedicated team find the perfect room for you in Butwal.
+                        </p>
+                        <a href="{% url 'services:find_room' %}" 
+                           class="inline-flex items-center text-secondary-600 font-semibold hover:text-secondary-700 group/link">
+                            Submit Request
+                            <svg class="w-5 h-5 ml-2 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Property Service -->
+            <div class="group bg-gradient-to-br from-white to-primary-50 rounded-3xl shadow-xl overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-500/20 transition-all duration-300 border border-primary-100">
+                <div class="flex flex-col md:flex-row">
+                    <div class="w-full md:w-2/5 h-64 md:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="List Property" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-primary-500/50">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">List Your Property</h3>
+                        <p class="text-gray-600 mb-6 flex-grow">
+                            Are you a landlord? List your property for free and reach thousands of verified tenants looking for rentals in Butwal.
+                        </p>
+                        <a href="{% url 'properties:create' %}" 
+                           class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700 group/link">
+                            Add Property
+                            <svg class="w-5 h-5 ml-2 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-20 bg-gradient-to-br from-gray-50 via-primary-50/30 to-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 fade-in">
+            <div class="inline-block mb-4">
+                <span class="px-4 py-2 bg-gradient-to-r from-primary-100 to-secondary-100 text-primary-700 rounded-full text-sm font-semibold">
+                    Why Choose Us
+                </span>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 via-primary-700 to-gray-900 bg-clip-text text-transparent mb-4">
+                Why Choose {{ SITE_NAME }}?
+            </h2>
+            <p class="text-gray-600 text-lg">Butwal's most trusted rental property platform</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Feature 1 -->
+            <div class="group text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-blue-500/50 group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Verified Listings</h3>
+                <p class="text-gray-600">All properties are reviewed and verified by our team for complete authenticity</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="group text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-green-500/50 group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Free to List</h3>
+                <p class="text-gray-600">Landlords can list their properties completely free - no hidden charges ever</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="group text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-purple-500/50 group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Local Focus</h3>
+                <p class="text-gray-600">Specialized in Butwal with deep area-specific knowledge and local expertise</p>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="group text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100">
+                <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-orange-500/50 group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Support</h3>
+                <p class="text-gray-600">Dedicated support team ready to help you throughout your entire rental journey</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="relative py-24 overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-secondary-600"></div>
+    <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-primary-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-72 h-72 bg-secondary-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+    </div>
+    
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                Ready to Find Your<br>
+                <span class="bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">Perfect Rental?</span>
+            </h2>
+            <p class="text-xl md:text-2xl text-white/90 mb-12 leading-relaxed">
+                Join hundreds of tenants and landlords who trust {{ SITE_NAME }} for their rental needs in Butwal
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'properties:list' %}" 
+                   class="group px-10 py-5 bg-white text-primary-600 rounded-2xl font-bold text-lg hover:bg-gray-50 transition-all transform hover:scale-105 shadow-2xl hover:shadow-white/50 inline-flex items-center justify-center">
+                    Browse Properties
+                    <svg class="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'accounts:register' %}" 
+                       class="group px-10 py-5 border-3 border-white text-white rounded-2xl font-bold text-lg hover:bg-white/20 backdrop-blur-sm transition-all transform hover:scale-105 inline-flex items-center justify-center">
+                        Register Now
+                        <svg class="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                        </svg>
+                    </a>
+                {% else %}
+                    {% if user.is_landlord %}
+                        <a href="{% url 'properties:create' %}" 
+                           class="group px-10 py-5 border-3 border-white text-white rounded-2xl font-bold text-lg hover:bg-white/20 backdrop-blur-sm transition-all transform hover:scale-105 inline-flex items-center justify-center">
+                            List Your Property
+                            <svg class="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const canvas = document.getElementById('home-hero-canvas');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        let animationFrameId;
+        let particles = [];
+
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createParticles() {
+            const count = Math.max(26, Math.floor(canvas.clientWidth / 46));
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.clientWidth,
+                y: Math.random() * canvas.clientHeight,
+                r: 1.2 + Math.random() * 2.8,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                hue: Math.random() > 0.5 ? 210 : 155
+            }));
+        }
+
+        function drawGradient() {
+            const g = ctx.createLinearGradient(0, 0, canvas.clientWidth, canvas.clientHeight);
+            g.addColorStop(0, '#0b1225');
+            g.addColorStop(0.55, '#0f1b36');
+            g.addColorStop(1, '#082b24');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+        }
+
+        function animate() {
+            drawGradient();
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x <= 0 || p.x >= canvas.clientWidth) p.vx *= -1;
+                if (p.y <= 0 || p.y >= canvas.clientHeight) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.fillStyle = `hsla(${p.hue}, 95%, 70%, 0.85)`;
+                ctx.shadowColor = `hsla(${p.hue}, 95%, 60%, 0.7)`;
+                ctx.shadowBlur = 12;
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.shadowBlur = 0;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const a = particles[i];
+                    const b = particles[j];
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(148, 197, 255, ${0.18 - dist / 900})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            animationFrameId = window.requestAnimationFrame(animate);
+        }
+
+        function setup() {
+            resizeCanvas();
+            createParticles();
+            if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
+            animate();
+        }
+
+        setup();
+        window.addEventListener('resize', setup);
+    })();
+</script>
+{% endblock %}
