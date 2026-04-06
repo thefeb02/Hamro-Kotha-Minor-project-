@@ -2,8 +2,13 @@
 Core app views - Homepage and static pages.
 """
 
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView, View
 from django.db.models import Count
+from django.shortcuts import redirect
+from django.contrib import messages
+from django.http import JsonResponse
+
+from .models import ContactMessage
 
 
 class HomeView(TemplateView):
@@ -45,6 +50,40 @@ class AboutView(TemplateView):
 class ContactView(TemplateView):
     """Contact page."""
     template_name = 'pages/contact.html'
+
+
+class ContactMessageCreateView(View):
+    """Handle contact form submission."""
+    
+    def post(self, request):
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        subject = request.POST.get('subject', '').strip()
+        message_text = request.POST.get('message', '').strip()
+        
+        # Validation
+        if not all([name, email, subject, message_text]):
+            messages.error(request, 'Please fill in all required fields.')
+            return redirect('core:contact')
+        
+        # Create contact message
+        try:
+            ContactMessage.objects.create(
+                name=name,
+                email=email,
+                phone=phone,
+                subject=subject,
+                message=message_text
+            )
+            messages.success(
+                request,
+                'Thank you for your message! We will get back to you soon.'
+            )
+        except Exception as e:
+            messages.error(request, 'An error occurred. Please try again later.')
+        
+        return redirect('core:contact')
 
 
 class PrivacyPolicyView(TemplateView):

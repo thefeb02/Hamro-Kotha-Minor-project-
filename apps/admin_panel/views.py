@@ -166,10 +166,7 @@ class UserManagementView(AdminRequiredMixin, ListView):
     paginate_by = 25
     
     def get_queryset(self):
-        queryset = User.objects.values(
-            'id', 'email', 'first_name', 'last_name', 'user_type', 
-            'is_active', 'date_joined'
-        ).order_by('-date_joined')
+        queryset = User.objects.order_by('-date_joined')
         
         user_type = self.request.GET.get('user_type')
         if user_type:
@@ -269,10 +266,9 @@ class ServiceRequestsView(AdminRequiredMixin, ListView):
     paginate_by = 25
     
     def get_queryset(self):
-        return FindRoomRequest.objects.select_related('user').values(
-            'id', 'budget_range', 'property_type', 'status', 
-            'created_at', 'user__email'
-        ).order_by('-created_at')
+        # Return model instances because the template needs model methods
+        # (e.g., get_*_display) and related object attributes.
+        return FindRoomRequest.objects.select_related('user').order_by('-created_at')
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

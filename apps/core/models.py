@@ -2,6 +2,7 @@
 Core models - Report model for fraud detection.
 """
 
+import uuid
 from django.db import models
 from django.conf import settings
 from apps.core.choices import ReportReason, ReportStatus
@@ -50,6 +51,36 @@ class Report(models.Model):
     
     def __str__(self):
         return f"Report #{self.id} - {self.content_type} ({self.status})"
+
+
+class ContactMessage(models.Model):
+    """Contact form messages from visitors."""
+    
+    STATUS_CHOICES = [
+        ('NEW', 'New'),
+        ('READ', 'Read'),
+        ('RESPONDED', 'Responded'),
+    ]
+    
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20, blank=True)
+    subject = models.CharField(max_length=200)
+    message = models.TextField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='NEW')
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+    
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Contact Message'
+        verbose_name_plural = 'Contact Messages'
+    
+    def __str__(self):
+        return f"Message from {self.name} - {self.subject}"
 
 
 class SiteConfiguration(models.Model):

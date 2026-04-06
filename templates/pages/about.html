@@ -3,13 +3,85 @@
 
 {% block title %}About Us - {{ SITE_NAME }}{% endblock %}
 
+{% block extra_css %}
+<style>
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-image {
+        animation: zoom-in 20s ease-in-out infinite alternate;
+    }
+    
+    @keyframes zoom-in {
+        from {
+            transform: scale(1);
+        }
+        to {
+            transform: scale(1.05);
+        }
+    }
+    
+    .hero-overlay {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(59, 130, 246, 0.2) 100%);
+    }
+    
+    .hero-title {
+        animation: fade-in-down 0.8s ease-out;
+        background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .hero-subtitle {
+        animation: fade-in-up 0.8s ease-out 0.2s both;
+    }
+    
+    @keyframes fade-in-down {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fade-in-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<!-- Hero Section -->
-<section class="bg-gradient-to-r from-primary-600 to-secondary-600 py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">About {{ SITE_NAME }}</h1>
-        <p class="text-xl text-white/80 max-w-2xl mx-auto">
-            Nepal's trusted platform for finding and listing rental properties in Kathmandu Valley
+<!-- Hero Section with Background Image -->
+<section class="relative h-96 md:h-screen flex items-center justify-center overflow-hidden hero-section">
+    <!-- Background Image with Zoom Animation -->
+    <div class="absolute inset-0">
+        <img src="{% static 'images/Homepage.png' %}" 
+             alt="About {{ SITE_NAME }}" 
+             class="w-full h-full object-cover hero-image">
+        <!-- Gradient Overlay for better text readability -->
+        <div class="absolute inset-0 hero-overlay"></div>
+    </div>
+    
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white w-full">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 hero-title">
+            {{ SITE_NAME }}
+        </h1>
+        <p class="text-lg md:text-2xl text-white/95 drop-shadow-lg hero-subtitle font-medium">
+            Finding your perfect home in Butwal & Bhairahawa
         </p>
     </div>
 </section>
@@ -22,19 +94,19 @@
                 <h2 class="text-3xl font-bold text-gray-900 mb-6">Our Story</h2>
                 <div class="space-y-4 text-gray-600">
                     <p>
-                        {{ SITE_NAME }} was born out of a simple frustration - finding a good rental property in Kathmandu Valley was incredibly difficult. The process was scattered, time-consuming, and often unreliable.
+                        {{ SITE_NAME }} was born out of a simple frustration - finding a good rental property in Butwal    was incredibly difficult. The process was scattered, time-consuming, and often unreliable.
                     </p>
                     <p>
                         We set out to create a platform that brings transparency and ease to the rental market. Our mission is to connect tenants with their ideal homes and help landlords find reliable tenants - all in one trusted platform.
                     </p>
                     <p>
-                        Today, {{ SITE_NAME }} serves thousands of users across Kathmandu, Bhaktapur, and Lalitpur districts, making us the go-to platform for rental properties in the valley.
+                        Today, {{ SITE_NAME }} serves thousands of users across Butwal and Bhairahawa, making us a trusted platform for rental properties in the Rupandehi region.
                     </p>
                 </div>
             </div>
             <div class="relative h-80 lg:h-96 rounded-2xl overflow-hidden shadow-xl">
                 <img src="https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                     alt="Kathmandu Valley" 
+                     alt=" Butwal  " 
                      class="w-full h-full object-cover">
             </div>
         </div>
@@ -68,7 +140,7 @@
                 </div>
                 <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
                 <p class="text-gray-600">
-                    To become Nepal's most trusted and comprehensive rental property platform, expanding beyond Kathmandu Valley to serve communities across the nation.
+                    To become Nepal's most trusted and comprehensive rental property platform, strengthening rental access in Butwal and Bhairahawa.
                 </p>
             </div>
         </div>
@@ -136,42 +208,30 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
             <h2 class="text-3xl font-bold text-gray-900 mb-4">Coverage Area</h2>
-            <p class="text-gray-600">We currently serve these districts in Kathmandu Valley</p>
+            <p class="text-gray-600">We currently serve these major areas in Rupandehi</p>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Kathmandu -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!--  Butwal -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden">
                 <div class="h-40 bg-gradient-to-r from-primary-500 to-primary-600 flex items-center justify-center">
-                    <h3 class="text-2xl font-bold text-white">Kathmandu</h3>
+                    <h3 class="text-2xl font-bold text-white">Butwal</h3>
                 </div>
                 <div class="p-6">
                     <p class="text-gray-600 text-sm">
-                        Covering major areas including Thamel, Basundhara, Budhanilkantha, Lazimpat, New Baneshwor, Baluwatar, Maharajgunj, and more.
+                        Covering areas like Sukkhanagar, Bhalwari, Devinagar, and nearby neighborhoods across Butwal.
                     </p>
                 </div>
             </div>
             
-            <!-- Bhaktapur -->
+            <!-- Bhairahawa -->
             <div class="bg-white rounded-xl shadow-md overflow-hidden">
                 <div class="h-40 bg-gradient-to-r from-orange-500 to-orange-600 flex items-center justify-center">
-                    <h3 class="text-2xl font-bold text-white">Bhaktapur</h3>
+                    <h3 class="text-2xl font-bold text-white">Bhairahawa</h3>
                 </div>
                 <div class="p-6">
                     <p class="text-gray-600 text-sm">
-                        Covering Bhaktapur Durbar Square, Suryabinayak, Kamal Binayak, Thimi, Lokanthali, and surrounding areas.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Lalitpur -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden">
-                <div class="h-40 bg-gradient-to-r from-secondary-500 to-secondary-600 flex items-center justify-center">
-                    <h3 class="text-2xl font-bold text-white">Lalitpur</h3>
-                </div>
-                <div class="p-6">
-                    <p class="text-gray-600 text-sm">
-                        Covering Patan, Jhamsikhel, Satdobato, Lagankhel, Ekantakuna, Pulchowk, Kupondol, and more areas.
+                       Covering areas like Siddharthanagar, Bank Road, Airport Area, and surrounding neighborhoods in Bhairahawa.
                     </p>
                 </div>
             </div>

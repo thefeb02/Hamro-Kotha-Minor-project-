@@ -1,7 +1,7 @@
 {% load static %}
 {% load core_tags %}
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" id="html-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,22 +17,25 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
+                        // Premium Blue Palette
                         primary: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            300: '#a5b4fc',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                            950: '#1e1b4b',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
                         },
+                        // Vibrant Green Palette (Enhanced)
                         secondary: {
                             50: '#f0fdf4',
                             100: '#dcfce7',
@@ -45,33 +48,131 @@
                             800: '#166534',
                             900: '#14532d',
                         },
+                        // Warm Orange Accent
                         accent: {
-                            50: '#fef3c7',
-                            500: '#f59e0b',
-                            600: '#d97706',
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                        },
+                        // Refined Neutral Palette
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d8',
+                            400: '#a1a1aa',
+                            500: '#71717a',
+                            600: '#52525b',
+                            700: '#3f3f46',
+                            800: '#27272a',
+                            900: '#18181b',
                         }
                     },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'xs': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+                        'sm': ['14px', { lineHeight: '20px', letterSpacing: '0px' }],
+                        'base': ['16px', { lineHeight: '24px', letterSpacing: '0px' }],
+                        'lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.25px' }],
+                        'xl': ['20px', { lineHeight: '28px', letterSpacing: '-0.5px' }],
+                        '2xl': ['24px', { lineHeight: '32px', letterSpacing: '-0.5px' }],
+                        '3xl': ['30px', { lineHeight: '36px', letterSpacing: '-0.75px' }],
+                        '4xl': ['36px', { lineHeight: '44px', letterSpacing: '-1px' }],
+                        '5xl': ['48px', { lineHeight: '1.2', letterSpacing: '-1.5px' }],
+                        '6xl': ['60px', { lineHeight: '1.2', letterSpacing: '-2px' }],
+                    },
+                    spacing: {
+                        '0.5': '2px',
+                        '1': '4px',
+                        '1.5': '6px',
+                        '2': '8px',
+                        '2.5': '10px',
+                        '3': '12px',
+                        '3.5': '14px',
+                        '4': '16px',
+                        '5': '20px',
+                        '6': '24px',
+                        '7': '28px',
+                        '8': '32px',
+                        '9': '36px',
+                        '10': '40px',
+                        '12': '48px',
+                        '14': '56px',
+                        '16': '64px',
+                        '20': '80px',
+                        '24': '96px',
                     },
                     boxShadow: {
+                        'xs': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+                        'sm': '0 1px 3px 0 rgb(0 0 0 / 0.08)',
+                        'base': '0 2px 4px 0 rgb(0 0 0 / 0.08)',
+                        'md': '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                        'lg': '0 10px 15px -3px rgb(0 0 0 / 0.1)',
+                        'xl': '0 20px 25px -5px rgb(0 0 0 / 0.1)',
                         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
-                        'glow': '0 0 20px rgba(99, 102, 241, 0.3)',
+                        'card': '0 10px 30px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 20px 40px rgba(0, 0, 0, 0.12)',
+                        'glow': '0 0 20px rgba(59, 130, 246, 0.25)',
+                        'glow-sm': '0 0 12px rgba(59, 130, 246, 0.15)',
+                        'glow-green': '0 0 20px rgba(34, 197, 94, 0.2)',
+                        'elevation-1': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+                        'elevation-2': '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+                        'elevation-3': '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
                     },
                     animation: {
                         'fade-in': 'fadeIn 0.5s ease-in-out',
-                        'slide-up': 'slideUp 0.5s ease-out',
-                        'bounce-slow': 'bounce 3s infinite',
+                        'fade-out': 'fadeOut 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                        'slide-down': 'slideDown 0.5s ease-out',
+                        'slide-in-right': 'slideInRight 0.5s ease-out',
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                        'pulse-slow': 'pulseSlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                     },
                     keyframes: {
                         fadeIn: {
                             '0%': { opacity: '0' },
                             '100%': { opacity: '1' },
                         },
+                        fadeOut: {
+                            '0%': { opacity: '1' },
+                            '100%': { opacity: '0' },
+                        },
                         slideUp: {
                             '0%': { transform: 'translateY(20px)', opacity: '0' },
                             '100%': { transform: 'translateY(0)', opacity: '1' },
-                        }
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        },
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                        'sm': '4px',
+                    },
+                    transitionTimingFunction: {
+                        'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
                     }
                 }
             }
@@ -84,14 +185,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Custom Styles -->
+    <link rel="stylesheet" href="{% static 'css/modern-ui.css' %}">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     
     <!-- Alpine.js for interactivity -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
+    <!-- Dark Mode Script -->
+    <script>
+        (function() {
+            const htmlElement = document.documentElement;
+            const storageKey = 'theme-preference';
+            
+            function getTheme() {
+                const stored = localStorage.getItem(storageKey);
+                if (stored) return stored;
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            
+            function setTheme(theme) {
+                localStorage.setItem(storageKey, theme);
+                if (theme === 'dark') {
+                    htmlElement.classList.add('dark');
+                } else {
+                    htmlElement.classList.remove('dark');
+                }
+                window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme } }));
+            }
+            
+            const theme = getTheme();
+            setTheme(theme);
+            
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem(storageKey)) {
+                    setTheme(e.matches ? 'dark' : 'light');
+                }
+            });
+            
+            window.toggleTheme = function() {
+                const current = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+                setTheme(current === 'dark' ? 'light' : 'dark');
+            };
+        })();
+    </script>
+    
     {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-gradient-to-br from-gray-50 via-white to-gray-50 min-h-screen flex flex-col font-sans antialiased">
+<body class="bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 min-h-screen flex flex-col font-sans antialiased pt-16 dark:text-gray-100 transition-colors duration-300">
     <!-- Navigation -->
     {% include 'includes/navbar.html' %}
     
